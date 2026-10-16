@@ -136,7 +136,7 @@ int main(int argc, char **argv)
         fs::create_directories(dest_path.parent_path());
         if(ext == ".json")
         {
-            json_to_mtrsfile(src_path, dest_path);
+            json_to_mtrsfile(src_path.string(), dest_path.string());
         }
         else if(ext == ".cpp")
         {
@@ -178,9 +178,7 @@ int main(int argc, char **argv)
     std::ostringstream configure_cmd;
     configure_cmd << "cmake -S \"" << fs::current_path().string() << "/scripts_build\""
                   << " -B \"" << build_output.string() << "\""
-#if !defined(_WIN32)
                   << " -DCMAKE_BUILD_TYPE=" << config
-#endif
                   ;
 
     if (std::system(configure_cmd.str().c_str()) != 0)

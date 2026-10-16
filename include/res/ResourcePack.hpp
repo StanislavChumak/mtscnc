@@ -17,7 +17,7 @@ class ResourcePack
     std::vector<ResourceGroup> _groups;
     std::vector<prs::DeferredData> _deferred_data;
     
-    uint _size = 8;
+    uint32_t _size = 8;
     uint64_t _deferred_data_size = 0;
 
     bool _is_init = true;
