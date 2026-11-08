@@ -9,8 +9,14 @@ add_subdirectory(${EXTERNAL_INCLUDE_DIR}/glm glm)
 
 function(add_script_module name source dest)
     add_library(${name} MODULE ${source})
+    target_compile_definitions(${name} PRIVATE
+        $<$<CONFIG:Release>:FLAG_RELEASE>
+    )
     target_include_directories(${name} PUBLIC ${EXTERNAL_INCLUDE_DIR}/utils/include ${EXTERNAL_INCLUDE_DIR}/single-files ${ENGINE_DIR}/include)
     target_link_libraries(${name} PRIVATE glm)
+    if(WIN32)
+        target_link_options(${name} PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
     set_target_properties(${name} PROPERTIES
         PREFIX ""
         LIBRARY_OUTPUT_DIRECTORY ${dest}

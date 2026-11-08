@@ -3,11 +3,13 @@ cmake_minimum_required(VERSION 3.13.0 FATAL_ERROR)
 project(MtrsCompiler)
 set(EXE_NAME "mtrsc")
 
+set(MTRSC_SCRIPTS_CONFIG "Debug" CACHE STRING
+    "Default scripts build type for mtrsc when MTRSC_SCRIPTS_CONFIG env is not set (Debug/Release/RelWithDebInfo/MinSizeRel)")
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if (WIN32)
-    set_target_properties(${EXE_NAME} PROPERTIES WIN32_EXECUTABLE TRUE)
     set(CMAKE_EXE_LINKER_FLAGS "-static -static-libgcc -static-libstdc++")
 endif()
     
